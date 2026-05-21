@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		  <meta charset="UTF-8" />
+		    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+		      <title>Food Delivery App</title>
+
+		        <style>
+
+    *{
+	          margin:0;
+		        padding:0;
+			      box-sizing:border-box;
+			            font-family: Arial, sans-serif;
+				        }
+
+        body{
+		      background:#f5f7fb;
+		            color:#222;
+			        }
+
+	    /* Navbar */
+
+	    .navbar{
+		          background:white;
+			        padding:20px 60px;
+				      display:flex;
+				            justify-content:space-between;
+					          align-items:center;
+						        box-shadow:0 2px 10px rgba(0,0,0,0.05);
+							      position:sticky;
+							            top:0;
+								          z-index:100;
+									      }
+
+	        .logo{
+			      font-size:28px;
+			            font-weight:bold;
+				          color:#ff5a5f;
+					      }
+
+		    .nav-links{
+			          display:flex;
+				        gap:25px;
+					    }
+
+		        .nav-links a{
+				      text-decoration:none;
+				            color:#444;
+					          font-weight:600;
+						      }
+
+			    /* Hero */
+
+			    .hero{
+				          height:350px;
+					        background:
+							      linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.5)),
+						      url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1600&auto=format&fit=crop');
+
+						            background-size:cover;
+							          background-position:center;
+
+								        display:flex;
+									      flex-direction:column;
+									            justify-content:center;
+										          align-items:center;
+											        text-align:center;
+												      color:white;
+												            padding:20px;
+													        }
+
+			        .hero h1{
+					      font-size:52px;
+					            margin-bottom:15px;
+						        }
+
+				    .hero p{
+					          font-size:18px;
+						        margin-bottom:25px;
+							    }
+
+				        .search-box{
+						      background:white;
+						            padding:8px;
+							          border-radius:12px;
+								        display:flex;
+									      width:90%;
+									            max-width:500px;
+										        }
+
+					    .search-box input{
+						          flex:1;
+							        border:none;
+								      padding:12px;
+								            outline:none;
+									          font-size:16px;
+										      }
+
+					        .search-box button{
+							      border:none;
+							            background:#ff5a5f;
+								          color:white;
+									        padding:12px 20px;
+										      border-radius:10px;
+										            cursor:pointer;
+											        }
+
+						    /* Food Section */
+
+						    .foods{
+							          padding:60px;
+								      }
+
+						        .foods h2{
+								      margin-bottom:30px;
+								            font-size:34px;
+									        }
+
+							    .food-grid{
+								          display:grid;
+									        grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+										      gap:30px;
+										          }
+
+							        .food-card{
+									      background:white;
+									            border-radius:18px;
+										          overflow:hidden;
+											        box-shadow:0 8px 20px rgba(0,0,0,0.08);
+												      transition:0.3s;
+												          }
+
+								    .food-card:hover{
+									          transform:translateY(-8px);
+										      }
+
+								        .food-card img{
+										      width:100%;
+										            height:220px;
+											          object-fit:cover;
+												      }
+
+									    .food-info{
+										          padding:20px;
+											      }
+
+									        .food-info h3{
+											      margin-bottom:10px;
+											            font-size:24px;
+												        }
+
+										    .food-info p{
+											          color:#666;
+												        margin-bottom:15px;
+													      line-height:1.5;
+													          }
+
+										        .price{
+												      font-size:20px;
+												            font-weight:bold;
+													          color:#ff5a5f;
+														        margin-bottom:15px;
+															    }
+
+											    .btn{
+												          width:100%;
+													        padding:12px;
+														      border:none;
+														            border-radius:10px;
+															          background:#ff5a5f;
+																        color:white;
+																	      font-size:16px;
+																	            cursor:pointer;
+																		          transition:0.3s;
+																			      }
+
+											        .btn:hover{
+													      background:#e0484d;
+													          }
+
+												    /* Popup */
+
+												    .popup{
+													          position:fixed;
+														        top:50%;
+															      left:50%;
+															            transform:translate(-50%, -50%);
+																          background:white;
+																	        width:350px;
+																		      padding:30px;
+																		            border-radius:18px;
+																			          display:none;
+																				        z-index:1000;
+																					      box-shadow:0 10px 30px rgba(0,0,0,0.2);
+																					          }
+
+												        .popup h2{
+														      margin-bottom:20px;
+														            text-align:center;
+															        }
+
+													    .popup input{
+														          width:100%;
+															        padding:12px;
+																      margin-bottom:15px;
+																            border:1px solid #ddd;
+																	          border-radius:10px;
+																		      }
+
+													        .overlay{
+															      position:fixed;
+															            width:100%;
+																          height:100%;
+																	        background:rgba(0,0,0,0.5);
+																		      top:0;
+																		            left:0;
+																			          display:none;
+																				      }
+
+														    .success{
+															          background:#dcfce7;
+																        color:#166534;
+																	      padding:12px;
+																	            border-radius:10px;
+																		          text-align:center;
+																			        margin-top:15px;
+																				      display:none;
+																				          }
+
+														        /* Responsive */
+
+														        @media(max-width:768px){
+
+																      .navbar,
+																            .foods{
+																		            padding:20px;
+																			          }
+
+																	          .hero h1{
+																			          font-size:38px;
+																				        }
+
+																		        .nav-links{
+																				        display:none;
+																					      }
+																			    }
+
+															  </style>
+	</head>
+
+	<body>
+
+		  <!-- Navbar -->
+
+		    <div class="navbar">
+
+			        <div class="logo">FoodExpress</div>
+
+				    <div class="nav-links">
+					          <a href="#">Home</a>
+						        <a href="#">Menu</a>
+							      <a href="#">Offers</a>
+							            <a href="#">Contact</a>
+								        </div>
+
+									  </div>
+
+									    <!-- Hero -->
+
+									      <div class="hero">
+
+										          <h1>Delicious Food Delivered Fast</h1>
+
+											      <p>Order your favorite meals anytime, anywhere</p>
+
+											          <div class="search-box">
+
+													        <input type="text" placeholder="Search food...">
+
+														      <button>Search</button>
+
+														          </div>
+
+															    </div>
+
+															      <!-- Food Items -->
+
+															        <section class="foods">
+
+																	    <h2>Popular Dishes</h2>
+
+																	        <div class="food-grid">
+
+																			      <!-- Food Card 1 -->
+
+																			            <div class="food-card">
+
+																					            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=1200&auto=format&fit=crop">
+
+																						            <div class="food-info">
+
+																								              <h3>Cheese Burger</h3>
+
+																									                <p>Juicy burger with cheese and crispy fries.</p>
+
+																											          <div class="price">₹199</div>
+
+																												            <button class="btn" onclick="orderFood('Cheese Burger')">
+																														                Order Now
+																																          </button>
+
+																																	          </div>
+
+																																		        </div>
+
+																																			      <!-- Food Card 2 -->
+
+																																			            <div class="food-card">
+
+																																					            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1200&auto=format&fit=crop">
+
+																																						            <div class="food-info">
+
+																																								              <h3>Pizza</h3>
+
+																																									                <p>Hot cheesy pizza loaded with fresh toppings.</p>
+
+																																											          <div class="price">₹299</div>
+
+																																												            <button class="btn" onclick="orderFood('Pizza')">
+																																														                Order Now
+																																																          </button>
+
+																																																	          </div>
+
+																																																		        </div>
+
+																																																			      <!-- Food Card 3 -->
+
+																																																			            <div class="food-card">
+
+																																																					            <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?q=80&w=1200&auto=format&fit=crop">
+
+																																																						            <div class="food-info">
+
+																																																								              <h3>Biryani</h3>
+
+																																																									                <p>Authentic spicy biryani served with raita.</p>
+
+																																																											          <div class="price">₹249</div>
+
+																																																												            <button class="btn" onclick="orderFood('Biryani')">
+																																																														                Order Now
+																																																																          </button>
+
+																																																																	          </div>
+
+																																																																		        </div>
+
+																																																																			      <!-- Food Card 4 -->
+
+																																																																			            <div class="food-card">
+
+																																																																					            <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=1200&auto=format&fit=crop">
+
+																																																																						            <div class="food-info">
+
+																																																																								              <h3>Sandwich</h3>
+
+																																																																									                <p>Fresh grilled sandwich with tasty fillings.</p>
+
+																																																																											          <div class="price">₹149</div>
+
+																																																																												            <button class="btn" onclick="orderFood('Sandwich')">
+																																																																														                Order Now
+																																																																																          </button>
+
+																																																																																	          </div>
+
+																																																																																		        </div>
+
+																																																																																			    </div>
+
+																																																																																			      </section>
+
+																																																																																			        <!-- Overlay -->
+
+																																																																																				  <div class="overlay" id="overlay"></div>
+
+																																																																																				    <!-- Popup -->
+
+																																																																																				      <div class="popup" id="popup">
+
+																																																																																					          <h2 id="foodTitle">Order Food</h2>
+
+																																																																																						      <input type="text" id="username" placeholder="Enter Your Name">
+
+																																																																																						          <input type="text" placeholder="Delivery Address">
+
+																																																																																							      <button class="btn" onclick="confirmOrder()">
+																																																																																								            Confirm Order
+																																																																																									        </button>
+
+																																																																																										    <div class="success" id="success">
+																																																																																											          Order Placed Successfully 🎉
+																																																																																												      </div>
+
+																																																																																												        </div>
+
+																																																																																													  <script>
+
+																																																																																														      let selectedFood = "";
+
+																																																																																														          function orderFood(food){
+
+																																																																																																        selectedFood = food;
+
+																																																																																																        document.getElementById("popup").style.display = "block";
+
+																																																																																																        document.getElementById("overlay").style.display = "block";
+
+																																																																																																        document.getElementById("foodTitle").innerText =
+																																																																																																	        "Order - " + food;
+																																																																																																      }
+
+																																																																																														          function confirmOrder(){
+
+																																																																																																        const user =
+																																																																																																	        document.getElementById("username").value;
+
+																																																																																																        if(user === ""){
+
+																																																																																																		        alert("Please enter your name");
+
+																																																																																																		        return;
+																																																																																																		      }
+
+																																																																																																        document.getElementById("success").style.display = "block";
+
+																																																																																																        setTimeout(() => {
+
+																																																																																																		        document.getElementById("popup").style.display = "none";
+
+																																																																																																		        document.getElementById("overlay").style.display = "none";
+
+																																																																																																		        document.getElementById("success").style.display = "none";
+
+																																																																																																		      }, 2000);
+
+																																																																																																      }
+
+																																																																																														        </script>
+
+	</body>
+</html>
